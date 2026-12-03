@@ -5,19 +5,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pagamento via PIX</title>
+
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
-  padding: 25px 15px;
+  padding: 10px;
   font-family: Arial, sans-serif;
   background: #f3faf5;
   color: #17231e;
 }
 
 .container {
-  max-width: 650px;
+  max-width: 520px;
   margin: auto;
 }
 
@@ -25,100 +28,104 @@ header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 25px;
-  font-weight: bold;
+  margin-bottom: 10px;
 }
 
 .logo {
-  font-size: 25px;
+  font-size: 20px;
   color: #07834f;
+  font-weight: bold;
 }
 
 .secure {
-  font-size: 13px;
+  font-size: 11px;
   color: #07834f;
 }
 
 .hero {
   text-align: center;
-  padding: 25px;
-  border-radius: 22px;
+  padding: 10px;
+  border-radius: 15px;
   background: #e3f7eb;
-  margin-bottom: 18px;
+  margin-bottom: 9px;
 }
 
 .pix {
-  font-size: 32px;
+  font-size: 24px;
   font-weight: bold;
   color: #00a889;
 }
 
-h1 { font-size: 27px; }
+h1 {
+  font-size: 20px;
+  margin: 5px;
+}
 
 .card {
   background: white;
-  border-radius: 20px;
-  padding: 25px;
-  margin-bottom: 18px;
+  border-radius: 15px;
+  padding: 13px;
+  margin-bottom: 9px;
   text-align: center;
-  box-shadow: 0 5px 20px #00000008;
+  box-shadow: 0 3px 12px #00000008;
 }
 
 .amount {
-  font-size: 43px;
+  font-size: 31px;
   color: #07834f;
   font-weight: bold;
-  margin: 8px;
+  margin: 4px;
 }
 
 .label {
   color: #718078;
+  font-size: 13px;
 }
 
 .demo {
   color: #9a6b16;
-  font-size: 12px;
+  font-size: 10px;
 }
 
 .qr {
-  width: 210px;
-  height: 210px;
-  margin: 20px auto;
-  border: 3px dashed #07834f;
-  border-radius: 15px;
+  width: 145px;
+  height: 145px;
+  margin: 8px auto;
   display: grid;
   place-items: center;
-  font-size: 19px;
-  font-weight: bold;
-  color: #07834f;
-  background: #f1faf4;
+}
+
+.qr img {
+  width: 145px;
+  height: 145px;
+  border-radius: 8px;
 }
 
 .copy {
   background: #e6f7ed;
-  padding: 18px;
-  border-radius: 15px;
-  margin-top: 22px;
+  padding: 11px;
+  border-radius: 12px;
+  margin-top: 12px;
   text-align: left;
 }
 
 .code {
   background: white;
-  padding: 14px;
-  border-radius: 10px;
-  font-size: 13px;
+  padding: 9px;
+  border-radius: 8px;
+  font-size: 11px;
   overflow-wrap: anywhere;
-  margin: 12px 0;
+  margin: 8px 0;
 }
 
 button {
   width: 100%;
   border: none;
-  border-radius: 11px;
-  padding: 15px;
+  border-radius: 9px;
+  padding: 11px;
   color: white;
   background: #07834f;
-  font-size: 16px;
+  font-size: 14px;
   font-weight: bold;
   cursor: pointer;
 }
@@ -129,34 +136,47 @@ button:hover {
 
 .steps {
   text-align: left;
-  line-height: 2;
-  padding-left: 15px;
+  line-height: 1.6;
+  font-size: 12px;
+  padding-left: 10px;
 }
 
 .status {
   text-align: center;
-  padding: 16px;
+  padding: 10px;
   background: #d9f5e3;
   color: #07834f;
-  border-radius: 30px;
+  border-radius: 25px;
   font-weight: bold;
+  font-size: 13px;
 }
 
 footer {
   text-align: center;
-  margin-top: 25px;
+  margin-top: 9px;
   color: #718078;
-  font-size: 13px;
+  font-size: 10px;
 }
 
-@media(max-width: 400px) {
-  .amount { font-size: 35px; }
-  h1 { font-size: 23px; }
+@media (max-height: 750px) {
+  body { padding: 5px; }
+  .card { padding: 9px; margin-bottom: 6px; }
+  .qr, .qr img {
+    width: 115px;
+    height: 115px;
+  }
+  .hero { padding: 7px; }
+}
+
+@media (max-width: 380px) {
+  .secure { font-size: 9px; }
+  .logo { font-size: 18px; }
 }
 </style>
 </head>
 
 <body>
+
 <div class="container">
 
 <header>
@@ -179,7 +199,9 @@ footer {
 <div class="card">
 
   <div class="qr">
-    QR CODE<br>DEMO
+    <img
+      src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=DEMO-PIX-123456"
+      alt="QR Code demonstrativo">
   </div>
 
   <h2>Escaneie o QR Code para pagar</h2>
@@ -218,10 +240,9 @@ footer {
 </div>
 
 <footer>
-  🔒 Compra segura &nbsp; | &nbsp;
-  ⚡ Pagamento PIX &nbsp; | &nbsp;
-  ♡ Obrigado pela preferência!
-  <p>Modelo visual demonstrativo. Não aceita pagamentos.</p>
+  🔒 Compra segura | ⚡ PIX
+  <p>Obrigado pela preferência!</p>
+  <p>Modelo demonstrativo — sem pagamentos reais.</p>
 </footer>
 
 </div>
