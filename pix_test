@@ -1,0 +1,246 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pagamento via PIX</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 25px 15px;
+  font-family: Arial, sans-serif;
+  background: #f3faf5;
+  color: #17231e;
+}
+
+.container {
+  max-width: 650px;
+  margin: auto;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  font-weight: bold;
+}
+
+.logo {
+  font-size: 25px;
+  color: #07834f;
+}
+
+.secure {
+  font-size: 13px;
+  color: #07834f;
+}
+
+.hero {
+  text-align: center;
+  padding: 25px;
+  border-radius: 22px;
+  background: #e3f7eb;
+  margin-bottom: 18px;
+}
+
+.pix {
+  font-size: 32px;
+  font-weight: bold;
+  color: #00a889;
+}
+
+h1 { font-size: 27px; }
+
+.card {
+  background: white;
+  border-radius: 20px;
+  padding: 25px;
+  margin-bottom: 18px;
+  text-align: center;
+  box-shadow: 0 5px 20px #00000008;
+}
+
+.amount {
+  font-size: 43px;
+  color: #07834f;
+  font-weight: bold;
+  margin: 8px;
+}
+
+.label {
+  color: #718078;
+}
+
+.demo {
+  color: #9a6b16;
+  font-size: 12px;
+}
+
+.qr {
+  width: 210px;
+  height: 210px;
+  margin: 20px auto;
+  border: 3px dashed #07834f;
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+  font-size: 19px;
+  font-weight: bold;
+  color: #07834f;
+  background: #f1faf4;
+}
+
+.copy {
+  background: #e6f7ed;
+  padding: 18px;
+  border-radius: 15px;
+  margin-top: 22px;
+  text-align: left;
+}
+
+.code {
+  background: white;
+  padding: 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  margin: 12px 0;
+}
+
+button {
+  width: 100%;
+  border: none;
+  border-radius: 11px;
+  padding: 15px;
+  color: white;
+  background: #07834f;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #05663e;
+}
+
+.steps {
+  text-align: left;
+  line-height: 2;
+  padding-left: 15px;
+}
+
+.status {
+  text-align: center;
+  padding: 16px;
+  background: #d9f5e3;
+  color: #07834f;
+  border-radius: 30px;
+  font-weight: bold;
+}
+
+footer {
+  text-align: center;
+  margin-top: 25px;
+  color: #718078;
+  font-size: 13px;
+}
+
+@media(max-width: 400px) {
+  .amount { font-size: 35px; }
+  h1 { font-size: 23px; }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+  <div class="logo">♡ MinhaLoja</div>
+  <div class="secure">🔒 Pagamento Seguro</div>
+</header>
+
+<div class="hero">
+  <div class="pix">◆ PIX</div>
+  <h1>Pagamento via PIX</h1>
+  <p>Rápido, seguro e fácil!</p>
+</div>
+
+<div class="card">
+  <div class="label">Valor a pagar</div>
+  <div class="amount">R$ 149,90</div>
+  <div class="demo">EXEMPLO DEMONSTRATIVO</div>
+</div>
+
+<div class="card">
+
+  <div class="qr">
+    QR CODE<br>DEMO
+  </div>
+
+  <h2>Escaneie o QR Code para pagar</h2>
+  <p>Abra o aplicativo do seu banco e aponte a câmera.</p>
+
+  <div class="copy">
+    <h3>▣ PIX Copia e Cola</h3>
+    <p>Ou copie o código abaixo:</p>
+
+    <div class="code" id="pix">
+      CÓDIGO PIX DEMONSTRATIVO
+    </div>
+
+    <button onclick="copiar()">
+      ▢ Copiar código PIX
+    </button>
+
+    <p id="mensagem"></p>
+  </div>
+
+</div>
+
+<div class="card">
+  <h2>ⓘ Como pagar?</h2>
+
+  <div class="steps">
+    <div>① Abra o aplicativo do seu banco</div>
+    <div>② Escolha pagar com PIX</div>
+    <div>③ Escaneie o QR Code ou cole o código</div>
+    <div>④ Confirme o pagamento</div>
+  </div>
+</div>
+
+<div class="status">
+  ◷ Aguardando pagamento...
+</div>
+
+<footer>
+  🔒 Compra segura &nbsp; | &nbsp;
+  ⚡ Pagamento PIX &nbsp; | &nbsp;
+  ♡ Obrigado pela preferência!
+  <p>Modelo visual demonstrativo. Não aceita pagamentos.</p>
+</footer>
+
+</div>
+
+<script>
+function copiar() {
+  const codigo = document.getElementById("pix").innerText;
+
+  navigator.clipboard.writeText(codigo)
+    .then(() => {
+      document.getElementById("mensagem").innerText =
+        "Texto demonstrativo copiado!";
+    })
+    .catch(() => {
+      document.getElementById("mensagem").innerText =
+        "Não foi possível copiar.";
+    });
+}
+</script>
+
+</body>
+</html>
